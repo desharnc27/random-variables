@@ -91,8 +91,15 @@ public class Normal {
     }
 
     public static double randNormal() {
-        double ran = Math.random();
-        return endPoint(ran);
+        //Using Box-Muller transform
+        double u = Math.random();
+        double v = Math.random();
+        
+        double r = Math.sqrt(-2*Math.log(u));
+        double theta = 2 *Math.PI * v;
+        return  r * Math.cos(theta);              
+        //double ran = Math.random();
+        //return endPoint(ran);
     }
 
     public static void main(String[] args) {

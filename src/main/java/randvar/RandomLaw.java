@@ -152,7 +152,7 @@ public abstract class RandomLaw {
         double negScore = -Math.abs(score);
         String probStr = score < 0 ? "P(X<t)=" : "P(X>t)=";
         Prints.summaryValues(2, "t-value (unknown variance): " + score);
-        int df = skRand.sampleSize - 1;
+        int df = skRand.getSampleSize() - 1;
         if (df <= 30) {
 
             Prints.summaryValuesLn(2, ", " + probStr + MiscFunctions.studentCumulativeApprox(negScore, df));
@@ -336,7 +336,7 @@ public abstract class RandomLaw {
      */
     public final static double zValue(double analMean, double analVar, SampleStatSummary rans) {
         double ans = (rans.espX(1) - analMean);
-        ans *= Math.sqrt(rans.sampleSize / analVar);
+        ans *= Math.sqrt(rans.getSampleSize() / analVar);
         return ans;
     }
 
@@ -352,7 +352,7 @@ public abstract class RandomLaw {
      */
     public final static double tValue(double analMean, SampleStatSummary rans) {
         double ans = (rans.espX(1) - analMean);
-        ans *= Math.sqrt(rans.sampleSize / rans.estSampVar());
+        ans *= Math.sqrt(rans.getSampleSize() / rans.estSampVar());
         return ans;
     }
 
@@ -366,7 +366,7 @@ public abstract class RandomLaw {
      */
     public final static double unnamedMetric2Value(double analMean, double analVar, SampleStatSummary rans) {
         double ans = rans.estSampVar() - analVar;
-        ans /= (rans.estSampVar() * Math.sqrt(2.0 / rans.sampleSize));
+        ans /= (rans.estSampVar() * Math.sqrt(2.0 / rans.getSampleSize()));
         return ans;
     }
 
@@ -400,7 +400,7 @@ public abstract class RandomLaw {
     }
 
     public final void zeeTest(SampleStatSummary rans, double probType2Err, boolean assumeVar) {
-        int n =rans.sampleSize;
+        int n =rans.getSampleSize();
         double targetProb = probType2Err/2;
         Prints.cumulHypoLn(3, "A hypothesis test will be performed to determine if the implementations of randomExec() and getMean() match.");
         Prints.cumulHypoLn(3, "Option [assume getVar() is good]: "+assumeVar);

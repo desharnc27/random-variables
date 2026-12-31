@@ -4,7 +4,7 @@
  * and open the template in the editor.
  */
 package tools;
-
+import org.apache.commons.math3.distribution.TDistribution;
 /**
  *
  * @author desharnc27
@@ -18,5 +18,16 @@ public class Student extends Function1P{
     public double f(double x) {
         return MiscFunctions.StudentDensity(x, v);
     }
+    
+    public double calculateTscore(double gamma) {
+        // Create a t-distribution with the given degrees of freedom
+        TDistribution tDistribution = new TDistribution(v);
+        
+        // Calculate the t-score such that the probability of exceeding it is gamma
+        double tScore = tDistribution.inverseCumulativeProbability(1- gamma);
+        
+        return tScore;
+    }
+    
     
 }

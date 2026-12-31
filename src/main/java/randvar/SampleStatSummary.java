@@ -8,8 +8,12 @@ import java.util.Arrays;
  */
 public class SampleStatSummary {
 
-    int sampleSize;
-    double[] moment;
+    private int sampleSize;
+    private double[] moment;
+
+    public int getSampleSize() {
+        return sampleSize;
+    }
 
     public double espX(int i) {
         return moment[i - 1];

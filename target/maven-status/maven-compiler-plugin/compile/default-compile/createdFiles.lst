@@ -24,6 +24,8 @@ tools\PrintMeths.class
 randvar\example\Geometric.class
 tools\Normal.class
 randvar\Standardizer.class
+test\StatisticalMeanTests.class
+test\MyPrints.class
 tools\Polyn.class
 yourcode\ExOfRandLaw.class
 randvar\examplehard\MaxOf.class
